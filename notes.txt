@@ -1,0 +1,214 @@
+1️⃣ Update Ubuntu Packages
+
+First open Terminal and update packages.
+
+sudo apt update
+
+Optional but recommended:
+
+sudo apt upgrade -y
+
+This makes sure your system packages are updated.
+
+2️⃣ Install PostgreSQL
+Now install PostgreSQL:
+
+sudo apt install postgresql postgresql-contrib -y
+
+This installs:
+
+PostgreSQL database
+
+additional utilities
+3️⃣ Check PostgreSQL Installation
+
+Check if PostgreSQL service is running.
+
+sudo systemctl status postgresql
+
+If running you will see something like:
+
+active (running)
+
+If not running:
+
+sudo systemctl start postgresql
+
+Enable auto start:
+sudo systemctl enable postgresql
+4️⃣ Login to PostgreSQL
+
+PostgreSQL creates a default user called postgres.
+
+Switch user:
+
+sudo -i -u postgres
+
+Then open PostgreSQL shell:
+
+psql
+You will see:
+
+postgres=#
+5️⃣ Basic PostgreSQL Commands
+
+Show databases:
+
+\l
+
+Connect database:
+\c postgres
+
+Show tables:
+
+\dt
+
+Check version:
+
+SELECT version();
+
+Exit:
+\q
+6️⃣ Create New Database
+
+Inside psql run:
+
+CREATE DATABASE devopsdb;
+
+Check again:
+
+\l
+7️⃣ Create Table
+
+Connect database:
+
+\c devopsdb
+
+Create table:
+CREATE TABLE users (
+id SERIAL PRIMARY KEY,
+name VARCHAR(100),
+email VARCHAR(100),
+password VARCHAR(100)
+);
+Check table:
+
+\dt
+8️⃣ Insert Data
+INSERT INTO users(name,email,password)
+VALUES('Noor','noor@email.com','123456');
+8️⃣ Insert Data
+INSERT INTO users(name,email,password)
+VALUES('Noor','noor@email.com','123456');
+9️⃣ View Data
+SELECT * FROM users;
+
+Output example:
+ id | name | email | password
+----+------+-------+---------
+ 1  | Noor | noor@email.com | 123456
+
+ 🔟 Install Python PostgreSQL Driver
+
+Now install Python package to connect database.
+
+pip install psycopg2-binary
+
+This allows **Python to communicate with PostgreSQL.
+
+1️⃣1️⃣ Test PostgreSQL Connection
+
+Check port:
+
+sudo ss -nlt | grep 5432
+
+You should see:
+LISTEN 5432
+
+PostgreSQL default port is 5432.
+
+1️⃣2️⃣ Folder Structure for Your Practice
+
+Create project folder:
+
+mkdir postgres-tutorial
+cd postgres-tutorial
+
+Inside folder create files:
+touch app.py
+touch notes.txt
+touch requirements.txt
+
+Structure:
+
+postgres-tutorial
+│
+├── app.py
+├── notes.txt
+└── requirements.txt
+
+Open it in Visual Studio Code
+
+code .
+
+1️⃣3️⃣ Add Dependency
+
+Inside requirements.txt
+
+psycopg2-binary
+1️⃣4️⃣ Run Your Python Script
+
+Run:
+
+python3 app.py
+
+⭐ Very Important DevOps Knowledge
+
+Database workflow:
+
+Application
+     ↓
+Python Driver (psycopg2)
+     ↓
+PostgreSQL Database
+
+In cloud environments the same database is provided by:
+
+Amazon RDS
+
+Amazon DynamoDB
+
+🚀 Recommendation For Practice
+sudo apt install postgresql
+sudo systemctl status postgresql
+sudo -i -u postgres
+psql
+
+8️⃣ Useful PostgreSQL Commands (For Notes)
+Command	Purpose
+\l	Show databases
+\c dbname	Connect database
+\dt	Show tables
+\d table	Describe table
+\q	Exit
+
+✅ Summary of where to run commands
+
+Command	Where to run
+CREATE DATABASE ...	inside psql
+\c devopsdb	inside psql
+SELECT * FROM users;	inside psql
+python app.py	Linux terminal (/mnt/g/postgres-project)
+
+Create documentation folder:
+
+mkdir docs
+
+Create guide file:
+
+touch docs/terminal-path-guide.md
+
+Open project in VS Code:
+
+code .
+
